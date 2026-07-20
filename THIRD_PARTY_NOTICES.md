@@ -1,6 +1,6 @@
 # Third-party notices
 
-This repository's original launcher and integration code is MIT licensed.
+This repository's original launcher and integration code is GPL-3.0-only.
 
 - The vendored Qwen Code distribution is derived from
   [`QwenLM/qwen-code`](https://github.com/QwenLM/qwen-code) and remains subject
