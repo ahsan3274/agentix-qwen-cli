@@ -1,0 +1,22 @@
+{
+  "name": "agentix-memory-explorer",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Local-first Agentix harness and read-only memory graph projection",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahsan3274/agentix.git"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "start:fixture": "AGENTIX_EXPLORER_FIXTURE=fixtures/memory-graph.json node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "cytoscape": "3.34.0"
+  }
+}

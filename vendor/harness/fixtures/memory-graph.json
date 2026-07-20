@@ -1,0 +1,115 @@
+{
+  "synthetic": true,
+  "nodes": [
+    {
+      "id": "entity-ec2-hermes",
+      "type": "Entity",
+      "entityId": "ec2:hermes",
+      "label": "Hermes EC2",
+      "summary": "Synthetic infrastructure entity",
+      "scope": "infrastructure",
+      "sensitivity": "local_only",
+      "confidence": 1,
+      "importance": 0.8
+    },
+    {
+      "id": "memory-hermes-active",
+      "type": "Assertion",
+      "entityId": "ec2:hermes",
+      "label": "Hermes active",
+      "summary": "Hermes EC2 is active",
+      "scope": "infrastructure",
+      "sensitivity": "local_only",
+      "confidence": 1,
+      "importance": 0.7,
+      "recordedAt": "2026-06-18T00:00:00Z"
+    },
+    {
+      "id": "memory-hermes-archived",
+      "type": "Assertion",
+      "entityId": "ec2:hermes",
+      "label": "Hermes archived",
+      "summary": "Hermes EC2 was archived and delisted",
+      "scope": "infrastructure",
+      "sensitivity": "local_only",
+      "confidence": 1,
+      "importance": 1,
+      "recordedAt": "2026-07-18T00:00:00Z",
+      "lifecycle": "archived",
+      "operationallyEligible": false,
+      "supersedes": ["memory-hermes-active"]
+    },
+    {
+      "id": "memory-public-agentix",
+      "type": "Decision",
+      "entityId": "project:agentix",
+      "label": "Agentix harness decision",
+      "summary": "Agentix acts as a model-independent memory harness",
+      "scope": "agentix",
+      "sensitivity": "remote_allowed",
+      "confidence": 1,
+      "importance": 1
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-hermes-archive",
+      "source": "memory-hermes-archived",
+      "target": "memory-hermes-active",
+      "type": "SUPERSEDES",
+      "explicit": true
+    }
+  ],
+  "events": [
+    {
+      "id": "event-agentix-1",
+      "conversationId": "conversation-agentix",
+      "sequence": 1,
+      "role": "user",
+      "type": "Event",
+      "label": "Zero-state decision",
+      "summary": "New conversations start with zero short-term state",
+      "timestamp": "2026-07-19T10:00:00Z"
+    },
+    {
+      "id": "event-agentix-2",
+      "conversationId": "conversation-agentix",
+      "sequence": 2,
+      "role": "user",
+      "type": "Event",
+      "label": "Lifecycle precedence decision",
+      "summary": "Archival supersedes an older active assertion",
+      "timestamp": "2026-07-19T11:00:00Z"
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "snapshot-agentix-1",
+      "sourceConversationId": "conversation-agentix",
+      "summary": "Agentix separates short-term and long-term memory.",
+      "createdAt": "2026-07-19T10:30:00Z",
+      "derivedFromEventIds": ["event-agentix-1"]
+    },
+    {
+      "id": "snapshot-agentix-2",
+      "sourceConversationId": "conversation-agentix",
+      "summary": "Agentix separates memory layers and resolves lifecycle state before relevance.",
+      "createdAt": "2026-07-19T11:30:00Z",
+      "derivedFromEventIds": ["event-agentix-1", "event-agentix-2"]
+    }
+  ],
+  "requests": [
+    {
+      "id": "request-agentix-demo",
+      "conversationId": "conversation-agentix",
+      "providerClass": "local",
+      "modelId": "fixture-model",
+      "shortTermSnapshotId": "snapshot-agentix-2",
+      "longTermMemoryIds": ["memory-public-agentix"],
+      "excludedMemoryIds": ["memory-hermes-active"],
+      "exclusionReasons": {
+        "memory-hermes-active": "superseded"
+      }
+    }
+  ]
+}

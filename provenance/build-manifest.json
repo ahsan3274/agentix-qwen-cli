@@ -1,0 +1,20 @@
+{
+  "builtAt": "2026-07-20T19:05:32.521Z",
+  "package": "agentix-qwen-cli",
+  "qwen": {
+    "version": "0.14.5",
+    "commit": "c74d7678cbc54e9e63878d407c14d47ae7d5597b",
+    "dirty": true,
+    "bundleSha256": "9e65dfbf00c4d6563a1adc871f29ac855f99626145ea1e70cf1e4072be853c17"
+  },
+  "harness": {
+    "version": "0.1.0",
+    "serverSha256": "328b443ecb57b8feb8885dc6313e4c25266470e709df0c7df89376d671884add"
+  },
+  "boundaries": {
+    "sidecarBundled": false,
+    "runtimeMemoryBundled": false,
+    "credentialsBundled": false,
+    "sidecarInterface": "qwen-agentix CLI only"
+  }
+}

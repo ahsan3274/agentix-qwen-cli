@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      (() => {
+        const saved = localStorage.getItem('agentix-theme') || 'system';
+        const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.themeMode = saved;
+        document.documentElement.dataset.theme = saved === 'system' ? (dark ? 'dark' : 'light') : saved;
+      })();
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <title>Agentix Memory Explorer</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#graph">Skip to memory graph</a>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Agentix</p>
+        <h1>Memory Explorer</h1>
+      </div>
+      <div class="header-actions">
+        <span id="adapter-badge" class="badge">Connecting</span>
+        <label>
+          <span>Theme</span>
+          <select id="theme-select" aria-label="Color theme">
+            <option value="system">System</option>
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <form id="query-form" class="query-bar">
+        <label class="query-field">
+          <span>Memory query</span>
+          <input id="query" name="query" placeholder="What happened to Hermes?" autocomplete="off" />
+        </label>
+        <label>
+          <span>Scope</span>
+          <input id="scope" name="scope" placeholder="infrastructure" autocomplete="off" />
+        </label>
+        <label>
+          <span>Disclosure</span>
+          <select id="provider" name="provider">
+            <option value="local">Local model</option>
+            <option value="remote">Remote model</option>
+          </select>
+        </label>
+        <label class="checkbox-label">
+          <input id="historical" name="historical" type="checkbox" />
+          <span>Show superseded history</span>
+        </label>
+        <button type="submit">Explore</button>
+      </form>
+
+      <section id="notice" class="notice" aria-live="polite" hidden></section>
+
+      <section class="workspace" aria-label="Memory workspace">
+        <div class="graph-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Knowledge graph</p>
+              <h2 id="graph-title">Relevant memory</h2>
+            </div>
+            <p id="graph-summary" class="muted" aria-live="polite">No graph loaded</p>
+          </div>
+          <div id="graph" tabindex="0" aria-label="Interactive Agentix memory graph"></div>
+          <div class="legend" aria-label="Graph legend">
+            <span><i class="legend-dot confirmed"></i> Current</span>
+            <span><i class="legend-dot inferred"></i> Inferred</span>
+            <span><i class="legend-dot contradiction"></i> Contradiction</span>
+            <span><i class="legend-dot superseded"></i> Superseded</span>
+            <span><i class="legend-dot local-only"></i> Local only</span>
+          </div>
+        </div>
+
+        <aside class="details-panel" aria-labelledby="details-title">
+          <p class="eyebrow">Evidence inspector</p>
+          <h2 id="details-title">Select a memory</h2>
+          <div id="details" class="details-empty">
+            Select a node to inspect its lifecycle, confidence, sensitivity, and provenance.
+          </div>
+          <button id="timeline-button" class="secondary-button" type="button" disabled>View entity timeline</button>
+        </aside>
+      </section>
+
+      <section class="audit-grid" aria-label="Memory audits">
+        <article class="audit-card">
+          <p class="eyebrow">Timeline</p>
+          <h2>Entity and conversation events</h2>
+          <div id="timeline-output" class="details-empty">Select a graph node, then request its timeline.</div>
+        </article>
+        <article class="audit-card">
+          <p class="eyebrow">Snapshot comparison</p>
+          <h2>Short-term state diff</h2>
+          <div class="inline-controls">
+            <select id="snapshot-left" aria-label="Earlier snapshot"></select>
+            <select id="snapshot-right" aria-label="Later snapshot"></select>
+            <button id="diff-button" class="secondary-button" type="button">Compare</button>
+          </div>
+          <div id="diff-output" class="details-empty">Snapshot data is not loaded.</div>
+        </article>
+        <article class="audit-card">
+          <p class="eyebrow">Request audit</p>
+          <h2>Context sources</h2>
+          <div class="inline-controls">
+            <input id="request-id" value="request-agentix-demo" aria-label="Request ID" />
+            <button id="request-button" class="secondary-button" type="button">Inspect</button>
+          </div>
+          <div id="request-output" class="details-empty">Enter a request ID to inspect included and excluded memory.</div>
+        </article>
+      </section>
+
+      <section class="status-strip" aria-label="Backend statistics">
+        <div><span>State</span><strong id="stat-state">—</strong></div>
+        <div><span>Entries</span><strong id="stat-entries">—</strong></div>
+        <div><span>Concepts</span><strong id="stat-concepts">—</strong></div>
+        <div><span>Edges</span><strong id="stat-edges">—</strong></div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "name": "agentix-qwen-cli",
+  "version": "0.1.0",
+  "description": "Unified local package for the modified Qwen coder and Agentix Memory Explorer",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahsan3274/agentix-qwen-cli.git"
+  },
+  "homepage": "https://github.com/ahsan3274/agentix-qwen-cli#readme",
+  "bin": {
+    "agentix-coder": "bin/agentix-coder.js"
+  },
+  "files": [
+    "bin/",
+    "vendor/",
+    "docs/",
+    "provenance/",
+    "README.md"
+  ],
+  "scripts": {
+    "assemble": "node scripts/assemble.js",
+    "test": "node --test test/package.test.js",
+    "prepack": "npm run assemble && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

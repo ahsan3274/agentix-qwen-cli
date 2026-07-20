@@ -1,0 +1,11 @@
+ M package-lock.json
+ M packages/core/src/core/geminiChat.test.ts
+ M packages/core/src/core/geminiChat.ts
+ M packages/core/src/services/chatCompressionService.test.ts
+ M packages/core/src/services/chatCompressionService.ts
+?? .memory-patch-backup/
+?? packages/cli/bin/
+?? packages/core/src/services/agentixMemoryContext.test.ts
+?? packages/core/src/services/agentixMemoryContext.ts
+?? packages/core/src/services/agentixMemoryTrainer.test.ts
+?? packages/core/src/services/agentixMemoryTrainer.ts
